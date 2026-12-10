@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<link name="base_link">
+    <inertial>
+      <origin xyz="0.0167978212863966 -0.000528756192695268 0.156889614384677" rpy="0 0 0" />
+      <mass value="31.4187714799116" />
+      <inertia ixx="0.265032251031475" ixy="-0.000330023239196543" ixz="-0.00501661770283501" iyy="0.904980552545625" iyz="6.96584602996623E-05" izz="0.976104635486127" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://asimov_urdf/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0" />
+      <geometry>
+        <box size="0.604 0.604 0.30" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0.186 -0.0185" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 -0.186 -0.0185" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.253 0.186 -0.0185" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.253 -0.186 -0.0185" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wheel_link">
+    <inertial>
+      <origin xyz="0 -0.0356054190201918 -2.22044604925031E-16" rpy="0 0 0" />
+      <mass value="2.28040470238103" />
+      <inertia ixx="0.00682368781185792" ixy="2.84574274305576E-18" ixz="-1.10740971802266E-33" iyy="0.0120597583083159" iyz="-1.94678697161972E-18" izz="0.00682368781185792" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://asimov_urdf/meshes/left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.035 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.1075" length="0.042" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="0 0.3038 0.0675" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="left_wheel_link" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_wheel_link">
+    <inertial>
+      <origin xyz="0 0.0356054190201915 -1.11022302462516E-16" rpy="0 0 0" />
+      <mass value="2.28040470238103" />
+      <inertia ixx="0.00682368781185792" ixy="7.2192236222997E-19" ixz="-9.62964972193618E-35" iyy="0.0120597583083159" iyz="-2.07421170631612E-19" izz="0.00682368781185792" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://asimov_urdf/meshes/right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.035 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.1075" length="0.042" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.3038 0.0675" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="right_wheel_link" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.538</wheel_separation>
+      <wheel_radius>0.1075</wheel_radius>
+      <topic>cmd_vel</topic>
+      <odom_topic>wheel_odom</odom_topic>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+  </gazebo>
+</robot>
