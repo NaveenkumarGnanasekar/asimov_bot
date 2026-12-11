@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            "trained_circle=asimov_policy.circle_policy:main"
         ],
     },
 )
